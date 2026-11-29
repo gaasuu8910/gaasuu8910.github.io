@@ -113,6 +113,19 @@ def main():
                            'total': len(osp['keys']), 'counter': osp.get('counter', '個'), 'store': osp['store'], 'diff': osp.get('difficulty', 2), 'no': th.get('no', 0), 'date': osp['op_date'][:10].replace('/', '-')})
     except Exception as e:
         print('others skipped:', e)
+    # 次回予告：未公開スレのうち日付が近い2本の「ネタ（名詞）」と日付だけを載せる
+    upcoming = []
+    try:
+        pub = {x['slug'] for x in json.load(open(os.path.join(repo, 'threads.json'), encoding='utf-8'))}
+        tdir = os.path.join(repo, 'threads')
+        for sl in os.listdir(tdir):
+            f = os.path.join(tdir, sl, 'spec.json')
+            if sl in pub or not os.path.exists(f): continue
+            u = json.load(open(f, encoding='utf-8'))
+            if u.get('op_date'): upcoming.append({'noun': u['noun'], 'total': len(u['keys']), 'date': u['op_date'][:10].replace('/', '-')})
+        upcoming = sorted(upcoming, key=lambda x: x['date'])[:2]
+    except Exception as e:
+        print('upcoming skipped:', e)
     allth = [dict(o) for o in others] + [{'slug': os.path.basename(base), 'title': MARK.sub(lambda m: m.group(1), sp['title']), 'noun': sp['noun'], 'total': len(sp['keys']), 'store': sp['store'], 'no': 0, 'date': sp['op_date'][:10].replace('/', '-'), 'me': True}]
     # ヒント（毎週木曜に解禁）: 言葉ごとに「どこを見るか」を作る
     import datetime
@@ -160,7 +173,7 @@ def main():
         'TOTAL': str(len(keys)), 'RESCOUNT': ('1001' if sp.get('end_1000') else str(1 + len(sp.get('replies', [])))), 'THREAD': '\n'.join(posts),
         'FOOT': html.escape(sp['foot']), 'SHARE_URL': js(sp.get('share_url', '')), 'QUOTE_URL': js(sp.get('quote_url', '')), 'NEXT': html.escape(sp.get('next_schedule', '月・金の21時')), 'KEYS': js(keys),
         'LABEL': js(sp['labels']), 'NEAR': js(sp.get('near', {})), 'GENERIC': js([sp['noun']] + sp.get('generic', [])), 'MISS': sp.get('miss_verb', 'ない'), 'LEVELS': js(sp.get('levels', {})), 'SPECIAL': js(sp.get('special', {})), 'TITLES': js(sp.get('titles', {})), 'FOLLOW_FIRST': 'true' if sp.get('follow_first') else 'false', 'SECRET': js({a: {'k': k, 'label': v['label'], 'msg': v['msg']} for k, v in sp.get('secret', {}).items() for a in [k] + v.get('alias', [])}), 'OP_NAME_JS': js(sp['op_name']),
-        'THEME': sp.get('color','#cc0000'), 'NOUN_BAND': html.escape(sp['noun']), 'TOTAL_BAND': str(len(sp['keys'])), 'OP_ID_JS': js(sp['op_id']), 'TAB_TITLE': js(sp.get('tab_title')), 'HINTS': js(hints), 'PLACEHOLDER': html.escape(MARK.sub(lambda m: m.group(1), ph_raw) if ph_raw else f"見つけた{sp['noun']}を書き込む"), 'HINT_OPEN': js(hint_open), 'OTHERS': js(others), 'ALLTH': js(allth), 'LATE': js(late_info), 'STORE': js(sp['store']), 'TWIST': js(sp.get('twist')), 'SFX_TWIST': js(sfx_uri('twist.mp3')), 'SFX_POST': js(sfx_uri('post.mp3')),
+        'THEME': sp.get('color','#cc0000'), 'NOUN_BAND': html.escape(sp['noun']), 'TOTAL_BAND': str(len(sp['keys'])), 'OP_ID_JS': js(sp['op_id']), 'TAB_TITLE': js(sp.get('tab_title')), 'HINTS': js(hints), 'PLACEHOLDER': html.escape(MARK.sub(lambda m: m.group(1), ph_raw) if ph_raw else f"見つけた{sp['noun']}を書き込む"), 'HINT_OPEN': js(hint_open), 'OTHERS': js(others), 'ALLTH': js(allth), 'UPCOMING': js(upcoming), 'LATE': js(late_info), 'STORE': js(sp['store']), 'TWIST': js(sp.get('twist')), 'SFX_TWIST': js(sfx_uri('twist.mp3')), 'SFX_POST': js(sfx_uri('post.mp3')),
     }
     for k, v in rep.items():
         t = t.replace('{{' + k + '}}', v)
