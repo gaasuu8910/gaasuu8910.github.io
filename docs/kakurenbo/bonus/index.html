@@ -564,7 +564,7 @@
     c.querySelector('h2').textContent='★ 全スレ制覇！';
     c.querySelector('.say').textContent=`公開中の${threads}スレ・${items}個を、ぜんぶ見つけた。称号「かくれんぼ名人」`;
     const text=`かくれんぼスレ ★全スレ制覇\n公開中の${threads}スレ・${items}個をぜんぶ見つけた\n称号：かくれんぼ名人\n#かくれんぼスレ`;
-    const prm={text, url: QUOTE_URL || 'https://x.com/gaasuuquestion'};
+    const prm={text, url: 'https://x.com/gaasuuquestion/status/2126947350832881912'}; // まとめの固定ポストを引用（2026-11-29）
     document.getElementById('share2').href='https://x.com/intent/post?'+new URLSearchParams(prm).toString();
     document.getElementById('share2').textContent='全スレ制覇を報告する';
   }
