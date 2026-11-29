@@ -578,7 +578,7 @@
   document.getElementById('clear-close').onclick = ()=> document.getElementById('clear').classList.remove('on');
   const LVDEF=[['EX','★ EX 高難度隠し','ひとひねりある隠し方。見つけられたら上級者'],[1,'レベル1','単語の中に、そのまま読める'],[2,'レベル2','ひらがなで、単語をまたいでいる'],[3,'レベル3','漢字で、単語をまたいでいる']];
   // 週のポストは、まとめの固定ポストを引用する（2026-11-29 ユーザー決定）。URLは下に直接入れるか、管理ページで k:matome に登録
-  let SUMMARY_URL = '';
+  let SUMMARY_URL = 'https://x.com/gaasuuquestion/status/2126947350832881912';
   if(!SUMMARY_URL) fetch('https://gasu-games.pages.dev/api/post?k=k:matome',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.url) SUMMARY_URL=j.url; }).catch(()=>{});
   const ALLTH = {{ALLTH}};
   const TITLE_PLAIN = (ALLTH.find(t=>t.me)||{}).title||'';
