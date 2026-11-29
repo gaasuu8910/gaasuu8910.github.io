@@ -16,9 +16,11 @@
 <!-- ANALYTICS -->
 <style>
   :root{
-    --bg:#efefef; --ink:#000; --name:#008000; --title:#cc0000; --link:#0000ee;
-    --meta:#555; --line:#cfcfcf; --mark:#ffe14d; --ok:#cc0000; --form:#e4e4e4;
+    --bg:#efefef; --ink:#000; --name:#008000; --title:{{THEME}}; --link:#0000ee;
+    --meta:#555; --line:#cfcfcf; --mark:#ffe14d; --ok:{{THEME}}; --form:#e4e4e4;
   }
+  .kframe{position:fixed;inset:0;border:5px solid var(--title);pointer-events:none;z-index:15}
+  .kband{background:var(--title);color:#fff;text-align:center;font-weight:bold;font-size:15px;padding:7px 10px}
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink)}
   body{font-family:"MS PGothic","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;font-size:16px;line-height:1.75}
@@ -241,6 +243,7 @@
 <!--GA-->
 </head>
 <body>
+<div class="kband">かくれんぼスレ｜{{NOUN_BAND}}が{{TOTAL_BAND}}個かくれてる</div><div class="kframe"></div>
 <div class="wrap">
   <div class="board">■ かくれんぼスレ ■ {{BOARD}}</div>
   <h1 id="title">{{TITLE_HTML}}</h1>
