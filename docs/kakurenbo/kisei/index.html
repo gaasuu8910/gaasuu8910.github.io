@@ -788,5 +788,33 @@
 }); })();
 </script>
 <script>function openImg(){document.getElementById("imgmodal").classList.add("on");try{window.gtag&&gtag("event","kk_img_open")}catch(_){}}</script>
+<script>
+/* X内のブラウザでは intent が未ログインで開くことがあるので、✕で戻って操作してもらう案内を出す（2026-11-30） */
+(function(){
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua);
+  var inX=/Twitter|TwitterAndroid|XApp\//i.test(ua) || (ios && !/Safari\//.test(ua) && !/Line\/|FBAN|FBAV|Instagram|CriOS|FxiOS|EdgiOS/i.test(ua)) || (/; wv\)/.test(ua) && /Twitter/i.test(ua));
+  if(!inX) return;
+  var css=document.createElement('style');
+  css.textContent='.xg-bg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.xg{background:#fff;color:#111;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));font:15px/1.7 system-ui,sans-serif}.xg b{display:block;font-size:18px;margin-bottom:6px}.xg .x{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:2px solid #111;border-radius:50%;font-weight:700;margin:0 2px}.xg .ok{display:block;margin-top:14px;width:100%;padding:13px;border:0;border-radius:999px;background:#111;color:#fff;font-weight:700;font-size:16px}.xg a{display:block;margin-top:10px;text-align:center;color:#666;font-size:13px}';
+  document.head.appendChild(css);
+  function guide(href,kind){
+    try{ if(window.gtag) gtag('event','inapp_guide',{kind:kind}); }catch(e){}
+    var bg=document.createElement('div'); bg.className='xg-bg';
+    var what=kind==='follow'?'フォロー':'引用・リプ';
+    bg.innerHTML='<div class="xg" role="dialog"><b>Xのアプリの中で開いています</b>このままだと、ログインしていない画面が開くことがあります。<br>左上の <span class="x">✕</span>（または「完了」）で元の投稿に戻ると、そのまま'+what+'できます。<button class="ok" type="button">わかった</button><a href="'+href.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">それでもここから開く</a></div>';
+    bg.addEventListener('click',function(e){ if(e.target===bg||e.target.className==='ok') bg.remove(); });
+    document.body.appendChild(bg);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="x.com/intent/"],a[href*="twitter.com/intent/"]');
+    if(!a||a.closest('.xg')) return;
+    e.preventDefault(); e.stopPropagation();
+    guide(a.href,/intent\/follow|intent\/user/.test(a.href)?'follow':'post');
+  },true);
+  var wo=window.open; window.open=function(u){ if(u&&/(x|twitter)\.com\/intent\//.test(u)){ guide(u,'post'); return null; } return wo.apply(window,arguments); };
+})();
+</script>
+
 </body>
 </html>
