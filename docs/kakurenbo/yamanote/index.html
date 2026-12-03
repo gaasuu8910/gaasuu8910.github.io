@@ -564,7 +564,7 @@
     c.querySelector('h2').textContent='★ 全スレ制覇！';
     c.querySelector('.say').textContent=`公開中の${threads}スレ・${items}個を、ぜんぶ見つけた。称号「かくれんぼ名人」`;
     const text=`かくれんぼスレ ★全スレ制覇\n公開中の${threads}スレ・${items}個をぜんぶ見つけた\n称号：かくれんぼ名人\n#かくれんぼスレ`;
-    const prm={text, url: "https://x.com/gaasuuquestion/status/2128096860191830285"}; // 最新の本投稿を引用（2026-12-02 ユーザー決定：まとめではなく最新ポストを伸ばす）
+    const prm={text, url: "https://x.com/gaasuuquestion/status/2128459600014049333"}; // 最新の本投稿を引用（2026-12-02 ユーザー決定：まとめではなく最新ポストを伸ばす）
     document.getElementById('share2').href='https://x.com/intent/post?'+new URLSearchParams(prm).toString();
     document.getElementById('share2').textContent='全スレ制覇を報告する';
   }
@@ -624,7 +624,7 @@
   document.getElementById('clear-close').onclick = ()=> document.getElementById('clear').classList.remove('on');
   const LVDEF=[['EX','★ EX 高難度隠し','ひとひねりある隠し方。見つけられたら上級者'],[1,'レベル1','単語の中に、そのまま読める'],[2,'レベル2','ひらがなで、単語をまたいでいる'],[3,'レベル3','漢字で、単語をまたいでいる']];
   // 週のポストは、まとめの固定ポストを引用する（2026-11-29 ユーザー決定）。URLは下に直接入れるか、管理ページで k:matome に登録
-  let SUMMARY_URL = "https://x.com/gaasuuquestion/status/2128096860191830285"; // 最新の本投稿（tools/latest_post.txt）
+  let SUMMARY_URL = "https://x.com/gaasuuquestion/status/2128459600014049333"; // 最新の本投稿（tools/latest_post.txt）
   if(!SUMMARY_URL) fetch('https://gasu-games.pages.dev/api/post?k=k:matome',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.url) SUMMARY_URL=j.url; }).catch(()=>{});
   const ALLTH = [{"slug": "undou", "title": "【来月こそ運動不足を解消したいんだが】", "noun": "スポーツ", "total": 20, "counter": "個", "store": "undou-found-v1", "diff": 2, "no": 9, "date": "2026-12-01"}, {"slug": "nabe", "title": "【鍋パの幹事になったけど、肉少なめってアリ？】", "noun": "野菜", "total": 20, "counter": "個", "store": "nabe-found-v1", "diff": 2, "no": 8, "date": "2026-11-29"}, {"slug": "jisui", "title": "【自炊はじめたんだけど、何から作ればいい？】", "noun": "調味料", "total": 20, "counter": "個", "store": "jisui-found-v1", "diff": 1, "no": 7, "date": "2026-11-27"}, {"slug": "bonus", "title": "【冬のボーナス、何に使うか全然決まらん】", "noun": "家電", "total": 20, "counter": "個", "store": "bonus-found-v1", "diff": 2, "no": 6, "date": "2026-11-24"}, {"slug": "amatou", "title": "【実家で過ごす3連休、“甘いものめぐり”の計画立てた】", "noun": "花", "total": 5, "counter": "個", "store": "amatou-found-v1", "diff": 1, "no": 4.5, "date": "2026-11-21"}, {"slug": "kaigai", "title": "【年末年始の海外旅行を“半額にする方法”、見つけたかもしれん】", "noun": "国名", "total": 20, "counter": "個", "store": "kaigai-found-v3", "diff": 2, "no": 4, "date": "2026-11-20"}, {"slug": "kisei", "title": "【帰省ラッシュを“確実に回避する裏技”、毎年使ってるやついる？】", "noun": "都道府県", "total": 20, "counter": "個", "store": "kisei-found-v2", "diff": 2, "no": 3, "date": "2026-11-17"}, {"slug": "hashibirokou", "title": "【ハシビロコウを“確実に動かす方法”、知ってる人いる？】", "noun": "動物", "total": 20, "counter": "個", "store": "zoo-found-v7", "diff": 2, "no": 2, "date": "2026-11-15"}, {"slug": "kura", "title": "【くら寿司のびっくらぽん、昔“当たりやすくなる裏技”ありませんでした？】", "noun": "寿司ネタ", "total": 20, "counter": "個", "store": "kura-found-v9", "diff": 1, "no": 1, "date": "2026-11-13"}, {"slug": "yamanote", "title": "【忘年会帰りに寝過ごしたら、着いた町がおかしい】", "noun": "山手線の駅", "total": 20, "store": "yamanote-found-v1", "no": 0, "date": "2026-11-22", "me": true}];
   const TITLE_PLAIN = (ALLTH.find(t=>t.me)||{}).title||'';
