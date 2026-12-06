@@ -54,5 +54,10 @@
   "slug": "cake",
   "date": "2026/12",
   "hidden": true
+ },
+ {
+  "no": 11,
+  "slug": "band",
+  "date": "2026/12"
  }
 ]
