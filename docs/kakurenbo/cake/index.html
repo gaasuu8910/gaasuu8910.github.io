@@ -144,6 +144,7 @@
   .post.tw-new{animation:twin .6s ease-out;background:linear-gradient(90deg,rgba(255,225,77,.35),rgba(255,225,77,0))}
   @keyframes twin{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
   .post .body b{background:#ffe14d;padding:0 2px}
+  .tabbtn{margin-top:6px;padding:7px 16px;border:2px solid var(--c,#333);border-radius:20px;background:#fff;color:#222;font-weight:700;font-size:14px;cursor:pointer}
   .allclear{margin:10px 0 6px;padding:10px 12px;border:2px solid #d4a017;border-radius:8px;background:linear-gradient(#fff8d6,#fff)}
   .allclear .ac-t{font-weight:bold;font-size:18px;color:#a8740a}
   .allclear .ac-s{font-size:13px;color:#555;margin:2px 0 8px}
@@ -383,6 +384,17 @@
   const TAB = null;
   const HINTS = {"くり": {"place": "body", "lines": [0, 2], "msg": "光っている行のどこかに、かくれている"}, "すだち": {"place": "body", "lines": [0, 2], "msg": "光っている行のどこかに、かくれている"}, "りんご": {"place": "body", "lines": [1, 3], "msg": "光っている行のどこかに、かくれている"}, "いちご": {"place": "body", "lines": [2, 4], "msg": "光っている行のどこかに、かくれている"}, "ぶどう": {"place": "body", "lines": [3, 5], "msg": "光っている行のどこかに、かくれている"}, "ばなな": {"place": "body", "lines": [4, 6], "msg": "光っている行のどこかに、かくれている"}, "めろん": {"place": "body", "lines": [5, 7], "msg": "光っている行のどこかに、かくれている"}, "きんかん": {"place": "body", "lines": [8, 10], "msg": "光っている行のどこかに、かくれている"}, "いちじく": {"place": "body", "lines": [9, 11], "msg": "光っている行のどこかに、かくれている"}, "すいか": {"place": "body", "lines": [10, 12], "msg": "光っている行のどこかに、かくれている"}, "みかん": {"place": "body", "lines": [11, 13], "msg": "光っている行のどこかに、かくれている"}, "あんず": {"place": "body", "lines": [13, 15], "msg": "光っている行のどこかに、かくれている"}, "ぶんたん": {"place": "body", "lines": [15, 17], "msg": "光っている行のどこかに、かくれている"}, "きうい": {"place": "body", "lines": [15, 17], "msg": "光っている行のどこかに、かくれている"}, "れもん": {"place": "body", "lines": [16, 18], "msg": "光っている行のどこかに、かくれている"}, "ざくろ": {"place": "body", "lines": [17, 19], "msg": "光っている行のどこかに、かくれている"}, "かぼす": {"place": "body", "lines": [18, 20], "msg": "光っている行のどこかに、かくれている"}, "ぱぱいや": {"place": "body", "lines": [18, 20], "msg": "光っている行のどこかに、かくれている"}, "なし": {"place": "head", "msg": "1の投稿の名前欄や日付をよく見てみよう"}, "さくらんぼ": {"place": "late", "msg": "このスレを開いたまま、しばらく待ってみよう"}}, HINT_OPEN = "2026-12-10T19:00:00+09:00";
   if (TAB) { const origTitle = document.title; document.addEventListener('visibilitychange', () => { document.title = document.hidden ? TAB.text : origTitle; }); }
+  // 12/6 ユーザー決定：タブ名の隠しは、戻ってきた時に画面にも出す（スマホはタブ名が見えないため）＋レスの「別タブを開く」ボタン
+  if (TAB) {
+    let away=false, clicked=0;
+    const showTab=()=>{ let b=document.getElementById('tabban'); if(!b){ b=document.createElement('div'); b.id='tabban'; b.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:9998;background:#222;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .4s'; document.body.appendChild(b); }
+      b.innerHTML='<div style="font-size:11px;opacity:.7;font-weight:400">いない間、このページのタブ名はこうなっていた</div>'+TAB.text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      b.style.opacity=1; clearTimeout(b._t); b._t=setTimeout(()=>{b.style.opacity=0},4500); };
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) away=true; else if(away){ away=false; showTab(); } });
+    const tb=document.getElementById('tabbtn');
+    if(tb){ tb.onclick=()=>{ clicked=Date.now(); try{ window.open(new URL('../',location.href).href,'_blank','noopener'); }catch(e){}
+      setTimeout(()=>{ if(!away && !document.hidden) showTab(); },2500); }; }
+  }
   const TWIST = {"posts": [{"name": "名無しさん＠ケーキ難民", "id": "Wy2cPv5n", "text": "ちょっと待て。\nこのスレ、果物が20個入ってるよな？\nケーキ選んでるって言ってたのに……\n**こいつ、ケーキの相談のふりして、上に乗ってる果物のことしか考えてないじゃねーか**"}, {"op": true, "text": "{PREV}\nバレたか。\nスポンジはいらない派だ。"}]};
   // ---- 効果音（WebAudio。書き込みボタンを押した後なので鳴らせる） ----
   let AC=null; const ac=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; };

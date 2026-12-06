@@ -66,7 +66,7 @@ with sync_playwright() as pw:
         print(('OK  ' if ok else 'FAIL'), t['slug'], prog, errs)
         if not ok: failed.append(t['slug'])
         ga_inject(os.path.join(out, 'index.html'))
-        rows.append((t['no'], t['slug'], sp['title'], sp['board'], sp['noun'], len(sp['keys']), t.get('date', ''), sp.get('difficulty', 2), sp['store']))
+        if not t.get('hidden'): rows.append((t['no'], t['slug'], sp['title'], sp['board'], sp['noun'], len(sp['keys']), t.get('date', ''), sp.get('difficulty', 2), sp['store']))
     b.close()
 
 rows.sort(key=lambda r: -r[0])

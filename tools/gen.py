@@ -108,7 +108,7 @@ def main():
     try:
         repo = os.path.dirname(here)
         for th in sorted(json.load(open(os.path.join(repo, 'threads.json'), encoding='utf-8')), key=lambda x: -x['no']):
-            if th['slug'] == os.path.basename(base): continue
+            if th['slug'] == os.path.basename(base) or th.get('hidden'): continue  # hidden: 保留中のスレは一覧・おすすめに出さない
             osp = json.load(open(os.path.join(repo, 'threads', th['slug'], 'spec.json'), encoding='utf-8'))
             others.append({'slug': th['slug'], 'title': MARK.sub(lambda m: m.group(1), osp['title']), 'noun': osp['noun'],
                            'total': len(osp['keys']), 'counter': osp.get('counter', '個'), 'store': osp['store'], 'diff': osp.get('difficulty', 2), 'no': th.get('no', 0), 'date': osp['op_date'][:10].replace('/', '-')})

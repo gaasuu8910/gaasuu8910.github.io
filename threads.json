@@ -52,6 +52,7 @@
  {
   "no": 10,
   "slug": "cake",
-  "date": "2026/12"
+  "date": "2026/12",
+  "hidden": true
  }
 ]
