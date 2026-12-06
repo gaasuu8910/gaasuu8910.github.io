@@ -144,6 +144,7 @@
   .post.tw-new{animation:twin .6s ease-out;background:linear-gradient(90deg,rgba(255,225,77,.35),rgba(255,225,77,0))}
   @keyframes twin{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
   .post .body b{background:#ffe14d;padding:0 2px}
+  .tabbtn{margin-top:6px;padding:7px 16px;border:2px solid var(--c,#333);border-radius:20px;background:#fff;color:#222;font-weight:700;font-size:14px;cursor:pointer}
   .allclear{margin:10px 0 6px;padding:10px 12px;border:2px solid #d4a017;border-radius:8px;background:linear-gradient(#fff8d6,#fff)}
   .allclear .ac-t{font-weight:bold;font-size:18px;color:#a8740a}
   .allclear .ac-s{font-size:13px;color:#555;margin:2px 0 8px}
@@ -344,6 +345,17 @@
   const TAB = {{TAB_TITLE}};
   const HINTS = {{HINTS}}, HINT_OPEN = {{HINT_OPEN}};
   if (TAB) { const origTitle = document.title; document.addEventListener('visibilitychange', () => { document.title = document.hidden ? TAB.text : origTitle; }); }
+  // 12/6 ユーザー決定：タブ名の隠しは、戻ってきた時に画面にも出す（スマホはタブ名が見えないため）＋レスの「別タブを開く」ボタン
+  if (TAB) {
+    let away=false, clicked=0;
+    const showTab=()=>{ let b=document.getElementById('tabban'); if(!b){ b=document.createElement('div'); b.id='tabban'; b.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:9998;background:#222;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .4s'; document.body.appendChild(b); }
+      b.innerHTML='<div style="font-size:11px;opacity:.7;font-weight:400">いない間、このページのタブ名はこうなっていた</div>'+TAB.text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+      b.style.opacity=1; clearTimeout(b._t); b._t=setTimeout(()=>{b.style.opacity=0},4500); };
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden) away=true; else if(away){ away=false; showTab(); } });
+    const tb=document.getElementById('tabbtn');
+    if(tb){ tb.onclick=()=>{ clicked=Date.now(); try{ window.open(new URL('../',location.href).href,'_blank','noopener'); }catch(e){}
+      setTimeout(()=>{ if(!away && !document.hidden) showTab(); },2500); }; }
+  }
   const TWIST = {{TWIST}};
   // ---- 効果音（WebAudio。書き込みボタンを押した後なので鳴らせる） ----
   let AC=null; const ac=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; };

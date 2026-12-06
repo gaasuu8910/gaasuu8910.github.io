@@ -80,7 +80,7 @@ def main():
     for i, (rid, date, text) in enumerate(sp.get('replies', []), start=2):
         posts.append(f'''    <div class="post">
       <div class="head"><span class="no">{i}</span> 名前：<span class="nm">{nm}</span> 投稿日：{date} ID:{rid}</div>
-      <div class="body">{mk_html(text)}</div>
+      <div class="body">{mk_html(text).replace('[[TABBTN]]', '<button type="button" class="tabbtn" id="tabbtn">別タブを開く</button>')}</div>
     </div>''')
 
     late_info = None
