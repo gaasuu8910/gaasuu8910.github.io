@@ -39,7 +39,7 @@
   .ok{color:var(--ok);font-weight:bold}
   .n{border-radius:2px;transition:background .5s}
   .n.found{background:var(--mark);box-shadow:0 0 0 1px #e0b800 inset}
-  .n.reveal{background:#ffd0d0}
+  .n.reveal{background:#ffd0d0} #phline{display:none;font-size:13px;color:#555;margin:0 0 6px} #phline.on{display:block}
   .n.flash{animation:flash 1.1s ease-out}
   @keyframes flash{0%{background:#ff8a00;color:#fff}100%{background:var(--mark)}}
   .tag{font-size:11px;vertical-align:super;color:#b06000;margin-left:1px}
@@ -461,7 +461,7 @@
 
   // 投稿URLが未設定なら、管理ページで登録されたURLを読む（gasu-games.pages.dev/admin/）
   if(!QUOTE_URL){ const sl=(location.pathname.match(/kakurenbo\/([^\/]+)/)||[])[1]; if(sl) fetch('https://gasu-games.pages.dev/api/post?k=k:'+sl,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.url){ QUOTE_URL=j.url; if(typeof paint==='function') paint(null); } }).catch(()=>{}); }
-  function paint(flashKey){
+  function paint(flashKey){ /* 12/9 プレイヤー報告：書き込み欄に隠した語はマーカーが出ないので、見つけたら欄の上に表示 */ setTimeout(()=>{const pl=document.getElementById('phline'); if(pl) pl.classList.toggle('on', !!pl.querySelector('.n.found'));},0);
     document.querySelectorAll('.n').forEach(sp=>{
       const k = sp.dataset.k;
       if (found.includes(k)) {

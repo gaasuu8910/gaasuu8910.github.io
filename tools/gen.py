@@ -39,6 +39,12 @@ def main():
     extra_keys = ({sp['op_id_key']} if sp.get('op_id_key') else set()) | ({sp['tab_title']['key']} if sp.get('tab_title') else set()) | ph_keys | ({sp['twist']['key']} if sp.get('twist',{}).get('key') else set()) | ({sp['scratch']['key']} if sp.get('scratch') else set()) | ({sp['mirror']['key']} if sp.get('mirror') else set()) | ({m[1] for m in MARK.findall(sp['mirror'].get('button',''))} if sp.get('mirror') else set())
     assert sorted(keys) == sorted(set(marks) | extra_keys), f'keys mismatch: {set(keys) ^ (set(marks) | extra_keys)}'
 
+    def _split_marks(t):
+        out, last = [], 0
+        for m in MARK.finditer(t):
+            out.append(t[last:m.start()]); out.append(m); last = m.end()
+        out.append(t[last:]); return out
+
     def mark(m):
         inner = html.escape(m.group(1))
         for k in reversed(m.group(2).split('/')):
@@ -174,7 +180,7 @@ def main():
         'TOTAL': str(len(keys)), 'RESCOUNT': ('1001' if sp.get('end_1000') else str(1 + len(sp.get('replies', [])))), 'THREAD': '\n'.join(posts),
         'FOOT': html.escape(sp['foot']), 'SHARE_URL': js(sp.get('share_url', '')), 'QUOTE_URL': js(sp.get('quote_url', '')), 'NEXT': html.escape(sp.get('next_schedule', '月・金の21時')), 'KEYS': js(keys),
         'LABEL': js(sp['labels']), 'NEAR': js(sp.get('near', {})), 'GENERIC': js([sp['noun']] + sp.get('generic', [])), 'MISS': sp.get('miss_verb', 'ない'), 'LEVELS': js(sp.get('levels', {})), 'SPECIAL': js(sp.get('special', {})), 'TITLES': js(sp.get('titles', {})), 'FOLLOW_FIRST': 'true' if sp.get('follow_first') else 'false', 'SECRET': js({a: {'k': k, 'label': v['label'], 'msg': v['msg']} for k, v in sp.get('secret', {}).items() for a in [k] + v.get('alias', [])}), 'OP_NAME_JS': js(sp['op_name']),
-        'THEME': sp.get('color','#cc0000'), 'NOUN_BAND': html.escape(sp['noun']), 'TOTAL_BAND': str(len(sp['keys'])), 'OP_ID_JS': js(sp['op_id']), 'TAB_TITLE': js(sp.get('tab_title')), 'HINTS': js(hints), 'PLACEHOLDER': html.escape(MARK.sub(lambda m: m.group(1), ph_raw) if ph_raw else f"見つけた{sp['noun']}を書き込む"), 'HINT_OPEN': js(hint_open), 'OTHERS': js(others), 'ALLTH': js(allth), 'LATEST': js(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'latest_post.txt')).read().strip()), 'UPCOMING': js(upcoming), 'LATE': js(late_info), 'STORE': js(sp['store']), 'TWIST': js(sp.get('twist')), 'SFX_TWIST': js(sfx_uri('twist.mp3')), 'SFX_POST': js(sfx_uri('post.mp3')),
+        'THEME': sp.get('color','#cc0000'), 'NOUN_BAND': html.escape(sp['noun']), 'TOTAL_BAND': str(len(sp['keys'])), 'OP_ID_JS': js(sp['op_id']), 'TAB_TITLE': js(sp.get('tab_title')), 'HINTS': js(hints), 'PH_LINE': (('<div id="phline">書き込み欄にもいた：「' + ''.join((mark(m) if isinstance(m,re.Match) else html.escape(m)) for m in _split_marks(ph_raw)) + '」</div>') if ph_keys else ''), 'PLACEHOLDER': html.escape(MARK.sub(lambda m: m.group(1), ph_raw) if ph_raw else f"見つけた{sp['noun']}を書き込む"), 'HINT_OPEN': js(hint_open), 'OTHERS': js(others), 'ALLTH': js(allth), 'LATEST': js(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'latest_post.txt')).read().strip()), 'UPCOMING': js(upcoming), 'LATE': js(late_info), 'STORE': js(sp['store']), 'TWIST': js(sp.get('twist')), 'SFX_TWIST': js(sfx_uri('twist.mp3')), 'SFX_POST': js(sfx_uri('post.mp3')),
     }
     for k, v in rep.items():
         t = t.replace('{{' + k + '}}', v)
