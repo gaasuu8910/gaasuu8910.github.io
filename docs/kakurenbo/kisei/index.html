@@ -617,7 +617,7 @@
     if(!c.classList.contains('allc')) sh.textContent='クリア報告する';
     const skip=document.createElement('button'); skip.type='button'; skip.className='cs-skip'; skip.textContent='報告せずに次へ ›'; bx.insertBefore(skip, sh.nextSibling);
     const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>新作は毎週 火・金・日の21時。<br>フォローすると、タイムラインに届きます。</span>';
-    try{ const up=[{"noun": "お酒", "total": 20, "date": "2026-12-11"}, {"noun": "鳥", "total": 20, "date": "2026-12-13"}].find(u=>new Date(u.date+'T21:00:00+09:00')>new Date()); if(up){ const d=new Date(up.date+'T21:00:00+09:00'); const w='日月火水木金土'[new Date(d.getTime()+9*3600e3).getUTCDay()]; const md=`${Number(up.date.slice(5,7))}/${Number(up.date.slice(8,10))}`;
+    try{ const up=[{"noun": "お酒", "total": 10, "date": "2026-12-11"}, {"noun": "鳥", "total": 20, "date": "2026-12-13"}].find(u=>new Date(u.date+'T21:00:00+09:00')>new Date()); if(up){ const d=new Date(up.date+'T21:00:00+09:00'); const w='日月火水木金土'[new Date(d.getTime()+9*3600e3).getUTCDay()]; const md=`${Number(up.date.slice(5,7))}/${Number(up.date.slice(8,10))}`;
       h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>フォローすると、タイムラインに届きます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
     fl.innerHTML='＠gaasuuquestion をフォロー';
     const toS2=()=>{ c.classList.add('s2'); };
