@@ -329,7 +329,7 @@
     <div class="lh"><b>隠れているもの一覧</b><button type="button" id="list-close" aria-label="閉じる">×</button></div>
     <div class="lsub">見つけていないものは黒塗りになっています</div>
     <div id="list-body"></div>
-    <div class="lfoot"><span class="stamp" id="stamp"></span><a class="lf-follow" href="https://x.com/intent/follow?screen_name=gaasuuquestion" target="_blank" rel="noopener">🔔 次スレを受け取る（フォロー）</a><div class="lnext">次スレは毎週 火・金・日の21時</div></div>
+    <div class="lfoot"><span class="stamp" id="stamp"></span><a class="lf-follow" id="lf-like" href="https://x.com/intent/follow?screen_name=gaasuuquestion" target="_blank" rel="noopener">♡ いいねで新作が増える</a><div class="lnext">次スレは毎週 火・金・日の21時</div></div>
   </div>
 </div>
 
@@ -356,6 +356,8 @@
 (function(){
   const SHARE_URL = "https://gaasuu8910.github.io/kakurenbo/kisei/";
   let QUOTE_URL = "https://x.com/gaasuuquestion/status/2122661026881511523"; // 公式ポストのURL（入れると引用ポストになる）
+  const LIKE_URL = (String(QUOTE_URL||'').match(/status\/(\d+)/)||[])[1] ? 'https://x.com/intent/like?tweet_id='+String(QUOTE_URL).match(/status\/(\d+)/)[1] : '';
+  { const lk=document.getElementById('lf-like'); if(lk){ if(LIKE_URL) lk.href=LIKE_URL; else lk.textContent='🔔 次スレを受け取る（フォロー）'; } }
   const KEYS = {"とくしま": ["とくしま", "徳島", "徳島県"], "とうきょう": ["とうきょう", "東京", "東京都"], "あいち": ["あいち", "愛知", "愛知県"], "ひょうご": ["ひょうご", "兵庫", "兵庫県"], "かがわ": ["かがわ", "香川", "香川県"], "ながさき": ["ながさき", "長崎", "長崎県"], "おおいた": ["おおいた", "大分", "大分県"], "とちぎ": ["とちぎ", "栃木", "栃木県"], "ひろしま": ["ひろしま", "広島", "広島県"], "ふくい": ["ふくい", "福井", "福井県"], "ふくしま": ["ふくしま", "福島", "福島県"], "とやま": ["とやま", "富山", "富山県"], "こうち": ["こうち", "高知", "高知県"], "あきた": ["あきた", "秋田", "秋田県"], "ぐんま": ["ぐんま", "群馬", "群馬県"], "いしかわ": ["いしかわ", "石川", "石川県"], "ながの": ["ながの", "長野", "長野県"], "さいたま": ["さいたま", "埼玉", "埼玉県"], "とっとり": ["とっとり", "鳥取", "鳥取県"], "やまなし": ["やまなし", "山梨", "山梨県"]};
   const TOTAL = Object.keys(KEYS).length;
   const LABEL = {"とくしま": "徳島", "とうきょう": "東京", "あいち": "愛知", "ひょうご": "兵庫", "かがわ": "香川", "ながさき": "長崎", "おおいた": "大分", "とちぎ": "栃木", "ひろしま": "広島", "ふくい": "福井", "ふくしま": "福島", "とやま": "富山", "こうち": "高知", "あきた": "秋田", "ぐんま": "群馬", "いしかわ": "石川", "ながの": "長野", "さいたま": "埼玉", "とっとり": "鳥取", "やまなし": "山梨"};
@@ -541,7 +543,7 @@
       const opNo = ++resNo;
       document.getElementById('rescount').textContent = resNo;
       let html = lines.join('<br>');
-      if (lastNew && found.length>=TOTAL) html += `<br><span class="ok">全部見つかった…だと…？ 完敗です。</span><br>スレは毎週火・金・日の21時に立てるから、アカウントをフォローしてまた来てくれ`;
+      if (lastNew && found.length>=TOTAL) html += `<br><span class="ok">全部見つかった…だと…？ 完敗です。</span><br>本投稿にいいねしてくれ。いいねが増えるほど、新しい企画や新作をどんどん出す`;
       else if (lastNew) {
         html += `<br>（残り ${TOTAL-found.length}）`;
         const th=Math.ceil(TOTAL*0.8), hk="kisei-found-v2"+'-hot';
@@ -617,10 +619,10 @@
     c.classList.add('ff2'); if(s3) s3.remove(); const ac=document.getElementById('allclear'); if(ac) ac.remove();
     if(!c.classList.contains('allc')) sh.textContent='クリア報告する';
     const skip=document.createElement('button'); skip.type='button'; skip.className='cs-skip'; skip.textContent='報告せずに次へ ›'; bx.insertBefore(skip, sh.nextSibling);
-    const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>新作は毎週 火・金・日の21時。<br>フォローすると、タイムラインに届きます。</span>';
+    const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>いいねが増えると、<br>新しい企画や新作がどんどん出ます。</span>';
     try{ const up=[{"noun": "文房具", "total": 20, "date": "2026-12-18"}, {"noun": "都道府県", "total": 20, "date": "2026-12-22"}].find(u=>new Date(u.date+'T21:00:00+09:00')>new Date()); if(up){ const d=new Date(up.date+'T21:00:00+09:00'); const w='日月火水木金土'[new Date(d.getTime()+9*3600e3).getUTCDay()]; const md=`${Number(up.date.slice(5,7))}/${Number(up.date.slice(8,10))}`;
-      h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>フォローすると、タイムラインに届きます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
-    fl.innerHTML='＠gaasuuquestion をフォロー';
+      h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>いいねが増えると、新しい企画や新作がどんどん出ます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
+    fl.innerHTML=LIKE_URL?'♡ 本投稿にいいねする':'＠gaasuuquestion をフォロー'; if(LIKE_URL) fl.href=LIKE_URL;
     const toS2=()=>{ c.classList.add('s2'); };
     sh.addEventListener('click',()=>{ T('kk_clear_report',{}); setTimeout(toS2,900); });
     skip.onclick=()=>{ T('kk_clear_skip',{}); toS2(); };

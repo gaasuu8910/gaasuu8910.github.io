@@ -328,7 +328,7 @@
     <div class="lh"><b>隠れているもの一覧</b><button type="button" id="list-close" aria-label="閉じる">×</button></div>
     <div class="lsub">見つけていないものは黒塗りになっています</div>
     <div id="list-body"></div>
-    <div class="lfoot"><span class="stamp" id="stamp"></span><a class="lf-follow" href="https://x.com/intent/follow?screen_name=gaasuuquestion" target="_blank" rel="noopener">🔔 次スレを受け取る（フォロー）</a><div class="lnext">次スレは毎週 火・金・日の21時</div></div>
+    <div class="lfoot"><span class="stamp" id="stamp"></span><a class="lf-follow" id="lf-like" href="https://x.com/intent/follow?screen_name=gaasuuquestion" target="_blank" rel="noopener">♡ いいねで新作が増える</a><div class="lnext">次スレは毎週 火・金・日の21時</div></div>
   </div>
 </div>
 
@@ -355,6 +355,8 @@
 (function(){
   const SHARE_URL = "https://gaasuu8910.github.io/kakurenbo/hashibirokou/";
   let QUOTE_URL = "https://x.com/gaasuuquestion/status/2121936261942214980"; // 公式ポストのURL（入れると引用ポストになる）
+  const LIKE_URL = (String(QUOTE_URL||'').match(/status\/(\d+)/)||[])[1] ? 'https://x.com/intent/like?tweet_id='+String(QUOTE_URL).match(/status\/(\d+)/)[1] : '';
+  { const lk=document.getElementById('lf-like'); if(lk){ if(LIKE_URL) lk.href=LIKE_URL; else lk.textContent='🔔 次スレを受け取る（フォロー）'; } }
   const KEYS = {"へび": ["へび", "蛇"], "ひょう": ["ひょう", "豹"], "ぞう": ["ぞう", "象"], "わに": ["わに", "鰐"], "さい": ["さい", "犀"], "ろば": ["ろば", "驢馬"], "いるか": ["いるか", "海豚"], "かば": ["かば", "河馬"], "とら": ["とら", "虎"], "わし": ["わし", "鷲"], "ぱんだ": ["ぱんだ", "熊猫"], "くま": ["くま", "熊"], "しまうま": ["しまうま", "縞馬"], "らくだ": ["らくだ", "駱駝"], "りす": ["りす", "栗鼠"], "さる": ["さる", "猿"], "ばく": ["ばく", "獏"], "かわうそ": ["かわうそ", "川獺", "獺", "こつめかわうそ"], "ごりら": ["ごりら"], "しか": ["しか", "鹿"]};
   const TOTAL = Object.keys(KEYS).length;
   const LABEL = {"へび": "ヘビ", "ひょう": "ヒョウ", "ぞう": "ゾウ", "わに": "ワニ", "さい": "サイ", "ろば": "ロバ", "いるか": "イルカ", "かば": "カバ", "とら": "トラ", "わし": "ワシ", "ぱんだ": "パンダ", "くま": "クマ", "しまうま": "シマウマ", "らくだ": "ラクダ", "りす": "リス", "さる": "サル", "ばく": "バク", "かわうそ": "カワウソ", "ごりら": "ゴリラ", "しか": "シカ"};
@@ -540,7 +542,7 @@
       const opNo = ++resNo;
       document.getElementById('rescount').textContent = resNo;
       let html = lines.join('<br>');
-      if (lastNew && found.length>=TOTAL) html += `<br><span class="ok">全部見つかった…だと…？ 完敗です。</span><br>スレは毎週火・金・日の21時に立てるから、アカウントをフォローしてまた来てくれ`;
+      if (lastNew && found.length>=TOTAL) html += `<br><span class="ok">全部見つかった…だと…？ 完敗です。</span><br>本投稿にいいねしてくれ。いいねが増えるほど、新しい企画や新作をどんどん出す`;
       else if (lastNew) {
         html += `<br>（残り ${TOTAL-found.length}）`;
         const th=Math.ceil(TOTAL*0.8), hk="zoo-found-v7"+'-hot';
@@ -616,10 +618,10 @@
     c.classList.add('ff2'); if(s3) s3.remove(); const ac=document.getElementById('allclear'); if(ac) ac.remove();
     if(!c.classList.contains('allc')) sh.textContent='クリア報告する';
     const skip=document.createElement('button'); skip.type='button'; skip.className='cs-skip'; skip.textContent='報告せずに次へ ›'; bx.insertBefore(skip, sh.nextSibling);
-    const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>新作は毎週 火・金・日の21時。<br>フォローすると、タイムラインに届きます。</span>';
+    const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>いいねが増えると、<br>新しい企画や新作がどんどん出ます。</span>';
     try{ const up=[{"noun": "文房具", "total": 20, "date": "2026-12-18"}, {"noun": "都道府県", "total": 20, "date": "2026-12-22"}].find(u=>new Date(u.date+'T21:00:00+09:00')>new Date()); if(up){ const d=new Date(up.date+'T21:00:00+09:00'); const w='日月火水木金土'[new Date(d.getTime()+9*3600e3).getUTCDay()]; const md=`${Number(up.date.slice(5,7))}/${Number(up.date.slice(8,10))}`;
-      h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>フォローすると、タイムラインに届きます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
-    fl.innerHTML='＠gaasuuquestion をフォロー';
+      h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>いいねが増えると、新しい企画や新作がどんどん出ます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
+    fl.innerHTML=LIKE_URL?'♡ 本投稿にいいねする':'＠gaasuuquestion をフォロー'; if(LIKE_URL) fl.href=LIKE_URL;
     const toS2=()=>{ c.classList.add('s2'); };
     sh.addEventListener('click',()=>{ T('kk_clear_report',{}); setTimeout(toS2,900); });
     skip.onclick=()=>{ T('kk_clear_skip',{}); toS2(); };

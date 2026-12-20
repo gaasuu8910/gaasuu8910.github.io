@@ -335,7 +335,7 @@
     <div class="lh"><b>隠れているもの一覧</b><button type="button" id="list-close" aria-label="閉じる">×</button></div>
     <div class="lsub">見つけていないものは黒塗りになっています</div>
     <div id="list-body"></div>
-    <div class="lfoot"><span class="stamp" id="stamp"></span><a class="lf-follow" href="https://x.com/intent/follow?screen_name=gaasuuquestion" target="_blank" rel="noopener">🔔 次スレを受け取る（フォロー）</a><div class="lnext">次スレは毎週 火・金・日の21時</div></div>
+    <div class="lfoot"><span class="stamp" id="stamp"></span><a class="lf-follow" id="lf-like" href="https://x.com/intent/follow?screen_name=gaasuuquestion" target="_blank" rel="noopener">♡ いいねで新作が増える</a><div class="lnext">次スレは毎週 火・金・日の21時</div></div>
   </div>
 </div>
 
@@ -362,6 +362,8 @@
 (function(){
   const SHARE_URL = "https://gaasuu8910.github.io/kakurenbo/bonus/";
   let QUOTE_URL = "https://x.com/gaasuuquestion/status/2125197747334836385"; // 公式ポストのURL（入れると引用ポストになる）
+  const LIKE_URL = (String(QUOTE_URL||'').match(/status\/(\d+)/)||[])[1] ? 'https://x.com/intent/like?tweet_id='+String(QUOTE_URL).match(/status\/(\d+)/)[1] : '';
+  { const lk=document.getElementById('lf-like'); if(lk){ if(LIKE_URL) lk.href=LIKE_URL; else lk.textContent='🔔 次スレを受け取る（フォロー）'; } }
   const KEYS = {"そうじき": ["そうじき", "掃除機", "ソウジキ"], "みしん": ["みしん", "ミシン"], "すいはんき": ["すいはんき", "炊飯器", "スイハンキ", "炊飯ジャー"], "れんじ": ["れんじ", "電子レンジ", "レンジ", "でんしれんじ"], "ばりかん": ["ばりかん", "バリカン"], "ぱそこん": ["ぱそこん", "パソコン"], "こたつ": ["こたつ", "コタツ"], "あいろん": ["あいろん", "アイロン"], "せんたくき": ["せんたくき", "洗濯機", "センタクキ"], "でんわ": ["でんわ", "電話", "デンワ", "電話機", "でんわき"], "けとる": ["けとる", "電気ケトル", "ケトル", "でんきけとる"], "ぽっと": ["ぽっと", "電気ポット", "ポット", "でんきぽっと"], "えあこん": ["えあこん", "エアコン"], "かめら": ["かめら", "カメラ", "デジカメ"], "かしつき": ["かしつき", "加湿器", "カシツキ", "加湿機"], "じゅうでんき": ["じゅうでんき", "充電器", "ジュウデンキ"], "かんそうき": ["かんそうき", "乾燥機", "カンソウキ", "衣類乾燥機"], "いやほん": ["いやほん", "イヤホン"], "せんぷうき": ["せんぷうき", "扇風機", "センプウキ"], "かんきせん": ["かんきせん", "換気扇", "カンキセン"]};
   const TOTAL = Object.keys(KEYS).length;
   const LABEL = {"そうじき": "掃除機", "みしん": "ミシン", "すいはんき": "炊飯器", "れんじ": "電子レンジ", "ばりかん": "バリカン", "ぱそこん": "パソコン", "こたつ": "こたつ", "あいろん": "アイロン", "せんたくき": "洗濯機", "でんわ": "電話", "けとる": "電気ケトル", "ぽっと": "電気ポット", "えあこん": "エアコン", "かめら": "カメラ", "かしつき": "加湿器", "じゅうでんき": "充電器", "かんそうき": "乾燥機", "いやほん": "イヤホン", "せんぷうき": "扇風機", "かんきせん": "換気扇"};
@@ -547,7 +549,7 @@
       const opNo = ++resNo;
       document.getElementById('rescount').textContent = resNo;
       let html = lines.join('<br>');
-      if (lastNew && found.length>=TOTAL) html += `<br><span class="ok">全部見つかった…だと…？ 完敗です。</span><br>スレは毎週火・金・日の21時に立てるから、アカウントをフォローしてまた来てくれ`;
+      if (lastNew && found.length>=TOTAL) html += `<br><span class="ok">全部見つかった…だと…？ 完敗です。</span><br>本投稿にいいねしてくれ。いいねが増えるほど、新しい企画や新作をどんどん出す`;
       else if (lastNew) {
         html += `<br>（残り ${TOTAL-found.length}）`;
         const th=Math.ceil(TOTAL*0.8), hk="bonus-found-v1"+'-hot';
@@ -623,10 +625,10 @@
     c.classList.add('ff2'); if(s3) s3.remove(); const ac=document.getElementById('allclear'); if(ac) ac.remove();
     if(!c.classList.contains('allc')) sh.textContent='クリア報告する';
     const skip=document.createElement('button'); skip.type='button'; skip.className='cs-skip'; skip.textContent='報告せずに次へ ›'; bx.insertBefore(skip, sh.nextSibling);
-    const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>新作は毎週 火・金・日の21時。<br>フォローすると、タイムラインに届きます。</span>';
+    const h=document.createElement('div'); h.className='s2head'; h.innerHTML='<b>次のスレも、遊ぶ？</b><span>いいねが増えると、<br>新しい企画や新作がどんどん出ます。</span>';
     try{ const up=[{"noun": "文房具", "total": 20, "date": "2026-12-18"}, {"noun": "都道府県", "total": 20, "date": "2026-12-22"}].find(u=>new Date(u.date+'T21:00:00+09:00')>new Date()); if(up){ const d=new Date(up.date+'T21:00:00+09:00'); const w='日月火水木金土'[new Date(d.getTime()+9*3600e3).getUTCDay()]; const md=`${Number(up.date.slice(5,7))}/${Number(up.date.slice(8,10))}`;
-      h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>フォローすると、タイムラインに届きます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
-    fl.innerHTML='＠gaasuuquestion をフォロー';
+      h.innerHTML=`<b>次は「${esc(up.noun)}」が${up.total}個かくれてる</b><span>${md}（${w}）21時に新しいスレが立ちます。<br>いいねが増えると、新しい企画や新作がどんどん出ます。</span>`; } }catch(e){} bx.insertBefore(h, fl);
+    fl.innerHTML=LIKE_URL?'♡ 本投稿にいいねする':'＠gaasuuquestion をフォロー'; if(LIKE_URL) fl.href=LIKE_URL;
     const toS2=()=>{ c.classList.add('s2'); };
     sh.addEventListener('click',()=>{ T('kk_clear_report',{}); setTimeout(toS2,900); });
     skip.onclick=()=>{ T('kk_clear_skip',{}); toS2(); };
