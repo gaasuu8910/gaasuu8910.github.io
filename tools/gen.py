@@ -64,7 +64,12 @@ def main():
     if sp.get('scratch'):
         S = sp['scratch']
         card = lambda inner, cv: f'<div class="sc-card"><div class="sc-h">{html.escape(S.get("name","スクラッチ"))}</div><div class="sc-win">{inner}</div>{cv}</div>'
-        op_html += ('<div class="scratch">' + card('ハズレ', '') + card('ハズレ', '')
+        if S.get('cells'):
+            hit=set(S.get('hit',[]))
+            cells=''.join(f'<div class="sc-cell">'+(f'<span class="n" data-k="{html.escape(S["key"])}">{html.escape(ch)}</span>' if j in hit else html.escape(ch))+'<canvas class="sc-cv"></canvas></div>' for j,ch in enumerate(S['cells']))
+            op_html += f'<div class="scratch"><div class="sc-big"><div class="sc-h">{html.escape(S.get("name","スクラッチ"))}</div><div class="sc-grid">{cells}</div><div class="sc-foot">{html.escape(S.get("foot",""))}</div></div></div>'
+        else:
+            op_html += ('<div class="scratch">' + card('ハズレ', '') + card('ハズレ', '')
                     + card(f'<span class="n" data-k="{html.escape(S["key"])}">{html.escape(S["label"])}</span>', '<canvas class="sc-cv"></canvas>') + '</div>')
     if sp.get('mirror'):
         M = sp['mirror']
