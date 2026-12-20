@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>【年末ジャンボ、今年こそ当てたいやつ集まれ】｜かくれんぼスレ</title>
-<meta name="description" content="この掲示板のどこかに、宝石が8個隠れています。何%見つけられる？ #かくれんぼスレ">
+<meta name="description" content="この掲示板のどこかに、宝石・宝飾品が8個隠れています。何%見つけられる？ #かくれんぼスレ">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="かくれんぼスレ">
 <meta property="og:title" content="【年末ジャンボ、今年こそ当てたいやつ集まれ】">
-<meta property="og:description" content="この掲示板のどこかに、宝石が8個隠れています。何%見つけられる？ #かくれんぼスレ">
+<meta property="og:description" content="この掲示板のどこかに、宝石・宝飾品が8個隠れています。何%見つけられる？ #かくれんぼスレ">
 <meta property="og:url" content="https://gaasuu8910.github.io/kakurenbo/jumbo/">
 <meta property="og:image" content="https://gaasuu8910.github.io/kakurenbo/jumbo/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -245,12 +245,12 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6995F0CYV1"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6995F0CYV1');</script>
 </head>
 <body>
-<div class="kband">かくれんぼスレ｜宝石が8個かくれてる</div><div class="kframe"></div>
+<div class="kband">かくれんぼスレ｜宝石・宝飾品が8個かくれてる</div><div class="kframe"></div>
 <div class="wrap">
   <div class="board">■ かくれんぼスレ ■ 雑談板</div>
   <h1 id="title">【年末ジャンボ、今年こそ当てたいやつ集まれ】</h1>
-  <div class="info"><b id="rescount">5</b> コメント ／ <span id="found-info">隠れ宝石 0/8</span></div>
-  <div class="rule"><b>この掲示板のどこかに、宝石が8個隠れています。</b><br>見つけたら下の欄からレスしよう。ひらがな・カタカナ・漢字OK、まとめて書いてもOK。<br><span class="exhint">※うち1つは、ひとひねりある<b>「高難度隠し」</b></span></div>
+  <div class="info"><b id="rescount">5</b> コメント ／ <span id="found-info">隠れ宝石・宝飾品 0/8</span></div>
+  <div class="rule"><b>この掲示板のどこかに、宝石・宝飾品が8個隠れています。</b><br>見つけたら下の欄からレスしよう。ひらがな・カタカナ・漢字OK、まとめて書いてもOK。<br><span class="exhint">※うち1つは、ひとひねりある<b>「高難度隠し」</b></span></div>
 
   <div id="thread">
     <div class="post" id="r1">
@@ -296,7 +296,7 @@
     <div class="reply" id="reply" hidden></div>
     <div class="prog"><span id="prog-text">0 / 8（0%）</span><div class="bar"><i id="prog-bar"></i></div><button type="button" class="lbtn" id="list-open">一覧</button><button type="button" class="lbtn hbtn" id="hint-open" hidden>💡ヒント</button><a class="xbtn" id="share" href="#" target="_blank" rel="noopener">Xに投稿</a></div>
     <form id="f" autocomplete="off">
-      <input type="text" id="msg" placeholder="見つけた宝石を書き込む" enterkeyhint="send">
+      <input type="text" id="msg" placeholder="見つけた宝石・宝飾品を書き込む" enterkeyhint="send">
       <button type="submit" class="post-btn">書き込む</button>
     </form>
   </div>
@@ -357,7 +357,7 @@
   const TOTAL = Object.keys(KEYS).length;
   const LABEL = {"こはく": "コハク", "すいしょう": "水晶", "だいや": "ダイヤ", "さんご": "サンゴ", "ひすい": "ヒスイ", "ぱる": "パール", "るび": "ルビー", "さふぁいあ": "サファイア"};
   const NEAR = {"しんじゅ": "シンジュ…はいないようだ", "ほうせき": "それは今回のジャンルだ", "宝石": "それは今回のジャンルだ"};
-  const GENERIC = ["宝石", "ほうせき", "いし"];
+  const GENERIC = ["宝石・宝飾品", "ほうせき", "いし"];
   const LEVELS = {"だいや": 1, "すいしょう": 1, "さんご": 2, "ひすい": 2, "こはく": 3, "ぱる": 3, "さふぁいあ": 1};
   const SPECIAL = {"るび": "左上・真ん中・右下。る・び・ー。>>1の言った3か所を削ったか。"};
   if(!Object.keys(SPECIAL).length) document.querySelectorAll('.exhint').forEach(e=>e.remove());
@@ -389,7 +389,7 @@
     if(tb){ tb.onclick=()=>{ clicked=Date.now(); try{ window.open(new URL('../',location.href).href,'_blank','noopener'); }catch(e){}
       setTimeout(()=>{ if(!away && !document.hidden) showTab(); },2500); }; }
   }
-  const TWIST = {"posts": [{"name": "名無しさん＠一攫千金", "id": "Ff4kTz2y", "text": "ちょっと待て。\n>>1の書き込み、宝石が8個入ってるよな？\n宝くじの話かと思ったら……\n**お前、宝くじじゃなくて宝石を狙ってるだろ**"}, {"op": true, "text": "{PREV}\nバレたか。\n予告状なら、今お前らが読んだだろ。"}]};
+  const TWIST = {"posts": [{"name": "名無しさん＠一攫千金", "id": "Ff4kTz2y", "text": "ちょっと待て。\n>>1の書き込み、宝石や宝飾品が8個入ってるよな？\n宝くじの話かと思ったら……\n**お前、宝くじじゃなくて宝石を狙ってるだろ**"}, {"op": true, "text": "{PREV}\nバレたか。\n予告状なら、今お前らが読んだだろ。"}]};
   // ---- 効果音（WebAudio。書き込みボタンを押した後なので鳴らせる） ----
   let AC=null; const ac=()=>{ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} return AC; };
   function beep(f,d=0.08,type='square',vol=0.06,delay=0){ const a=ac(); if(!a) return; try{ const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(vol,a.currentTime+delay); g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+delay+d); o.connect(g).connect(a.destination); o.start(a.currentTime+delay); o.stop(a.currentTime+delay+d+0.02);}catch(e){} }
@@ -470,20 +470,20 @@
     const n = found.length;
     document.getElementById('prog-text').textContent = `${n} / ${TOTAL}（${pct(n)}%）`;
     document.getElementById('prog-bar').style.width = pct(n)+'%';
-    document.getElementById('found-info').textContent = `隠れ宝石 ${n}/${TOTAL}`;
+    document.getElementById('found-info').textContent = `隠れ宝石・宝飾品 ${n}/${TOTAL}`;
     const TITLES = {"perfect": "世紀の大怪盗", "noex": "最後の宝石だけ盗み損ねた人", "high": "目利きの鑑定士", "mid": "ショーケースを眺める人", "low": "イミテーションをつかまされた人"};
     const exKeys = Object.keys(SPECIAL), exLeft = exKeys.some(k=>!found.includes(k));
     const tier = n>=TOTAL ? 'perfect' : (n===TOTAL-exKeys.length && exLeft && exKeys.length) ? 'noex' : n>=Math.ceil(TOTAL*0.75) ? 'high' : n>=Math.ceil(TOTAL*0.4) ? 'mid' : 'low';
     const rows = [1,2,3].map(lv=>{ const ks=Object.keys(KEYS).filter(k=>!SPECIAL[k] && (LEVELS[k]||1)===lv); return ks.length ? `L${lv} `+ks.map(k=>found.includes(k)?'🟩':'⬜').sort().reverse().join('') : ''; }).filter(Boolean);
     if (exKeys.length) rows.push('EX '+exKeys.map(k=>found.includes(k)?'🌈':'⬛').join(''));
-    const head = `かくれんぼスレ【宝石】`;
+    const head = `かくれんぼスレ【宝石・宝飾品】`;
     const ttl = TITLES[tier] ? `称号：${TITLES[tier]}\n` : '';
     const v2 = window.KK_PREVIEW || Date.now() >= Date.parse('2026-11-22T21:00:00+09:00'); // 称号と色マスは日曜21時から
-    const text = !v2 ? (n>=TOTAL ? `掲示板に隠された宝石を、${TOTAL}個ぜんぶ見つけた。\n#かくれんぼスレ`
-      : n===0 ? `掲示板に宝石が${TOTAL}個かくれているらしい。\n#かくれんぼスレ`
-      : `掲示板に隠された宝石、${n}/${TOTAL}まで見つけた。\nあと${TOTAL-n}個がどうしても見つからない…\n#かくれんぼスレ`)
+    const text = !v2 ? (n>=TOTAL ? `掲示板に隠された宝石・宝飾品を、${TOTAL}個ぜんぶ見つけた。\n#かくれんぼスレ`
+      : n===0 ? `掲示板に宝石・宝飾品が${TOTAL}個かくれているらしい。\n#かくれんぼスレ`
+      : `掲示板に隠された宝石・宝飾品、${n}/${TOTAL}まで見つけた。\nあと${TOTAL-n}個がどうしても見つからない…\n#かくれんぼスレ`)
       : n>=TOTAL ? `${head} ${TOTAL}/${TOTAL}\n${ttl}${rows.join('\n')}\n#かくれんぼスレ`
-      : n===0 ? `掲示板に宝石が${TOTAL}個かくれているらしい。\n#かくれんぼスレ`
+      : n===0 ? `掲示板に宝石・宝飾品が${TOTAL}個かくれているらしい。\n#かくれんぼスレ`
       : `${head} ${n}/${TOTAL}\n${ttl}${rows.join('\n')}\nあと${TOTAL-n}個、どこにある…？\n#かくれんぼスレ`;
     document.getElementById('list-open').classList.toggle('exleft', n>0 && Object.keys(SPECIAL).some(k=>!found.includes(k)));
     document.getElementById('share').classList.toggle('hot', n>=Math.ceil(TOTAL*0.8) && n<TOTAL);
@@ -527,7 +527,7 @@
       } else if (SECRET[w]) { const sc=SECRET[w];
         if (secFound.includes(sc.k)) lines.push(`${esc(sc.label)} → 既出（シークレット）`);
         else { secFound.push(sc.k); try{ localStorage.setItem("jumbo-found-v2"+'-sec', JSON.stringify(secFound)); }catch(e){} T('kk_secret', {word: sc.k}); lines.push(`<span class="rainbow">㊙ ${esc(sc.label)} → ${esc(sc.msg)}</span>`); }
-      } else if (generic.has(w)) { T('kk_generic', {word: w.slice(0,20)}); lines.push(`${esc(t)} → 具体的な宝石の名前を探そう`);
+      } else if (generic.has(w)) { T('kk_generic', {word: w.slice(0,20)}); lines.push(`${esc(t)} → 具体的な宝石・宝飾品の名前を探そう`);
       } else if (NEAR[w]) { T('kk_near', {word: w.slice(0,20)}); lines.push(/ないようだ$/.test(NEAR[w]) ? NEAR[w] : `${esc(t)} → ${NEAR[w]}`); }
       else { lines.push(`${esc(t)}…はないようだ`); T('kk_miss', {word: w.slice(0,20)}); }
     }
@@ -630,7 +630,7 @@
   // 週のポストは、まとめの固定ポストを引用する（2026-11-29 ユーザー決定）。URLは下に直接入れるか、管理ページで k:matome に登録
   let SUMMARY_URL = "https://x.com/gaasuuquestion/status/2134619826681258124"; // 最新の本投稿（tools/latest_post.txt）
   if(!SUMMARY_URL) fetch('https://gasu-games.pages.dev/api/post?k=k:matome',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.url) SUMMARY_URL=j.url; }).catch(()=>{});
-  const ALLTH = [{"slug": "yakiniku", "title": "【一人焼肉デビューしたいんだけど、ハードル高い？】", "noun": "焼肉の部位", "total": 10, "counter": "個", "store": "yakiniku-found-v1", "diff": 3, "no": 15, "date": "2026-12-15"}, {"slug": "bird", "title": "【冬のバードウォッチング、初心者でも楽しめる？】", "noun": "鳥", "total": 20, "counter": "羽", "store": "bird-found-v1", "diff": 2, "no": 14, "date": "2026-12-13"}, {"slug": "bounenkai", "title": "【忘年会の幹事になったんだが、店選びで詰んでる】", "noun": "お酒", "total": 10, "counter": "個", "store": "bounenkai-found-v1", "diff": 3, "no": 13, "date": "2026-12-11"}, {"slug": "kaidashi", "title": "【年末の買い出し、アメ横って実際どうなの？】", "noun": "魚", "total": 20, "counter": "匹", "store": "kaidashi-found-v1", "diff": 3, "no": 12, "date": "2026-12-08"}, {"slug": "band", "title": "【30過ぎてバンド組みたいんだが、今からでも遅くない？】", "noun": "楽器", "total": 10, "counter": "個", "store": "band-found-v1", "diff": 2, "no": 11, "date": "2026-12-06"}, {"slug": "undou", "title": "【来月こそ運動不足を解消したいんだが】", "noun": "スポーツ", "total": 20, "counter": "個", "store": "undou-found-v1", "diff": 2, "no": 9, "date": "2026-12-01"}, {"slug": "nabe", "title": "【鍋パの幹事になったけど、肉少なめってアリ？】", "noun": "野菜", "total": 20, "counter": "個", "store": "nabe-found-v1", "diff": 2, "no": 8, "date": "2026-11-29"}, {"slug": "jisui", "title": "【自炊はじめたんだけど、何から作ればいい？】", "noun": "調味料", "total": 20, "counter": "個", "store": "jisui-found-v1", "diff": 1, "no": 7, "date": "2026-11-27"}, {"slug": "bonus", "title": "【冬のボーナス、何に使うか全然決まらん】", "noun": "家電", "total": 20, "counter": "個", "store": "bonus-found-v1", "diff": 2, "no": 6, "date": "2026-11-24"}, {"slug": "yamanote", "title": "【忘年会帰りに寝過ごしたら、着いた町がおかしい】", "noun": "山手線の駅", "total": 20, "counter": "駅", "store": "yamanote-found-v1", "diff": 3, "no": 5, "date": "2026-11-22"}, {"slug": "amatou", "title": "【実家で過ごす3連休、“甘いものめぐり”の計画立てた】", "noun": "花", "total": 5, "counter": "個", "store": "amatou-found-v1", "diff": 1, "no": 4.5, "date": "2026-11-21"}, {"slug": "kaigai", "title": "【年末年始の海外旅行を“半額にする方法”、見つけたかもしれん】", "noun": "国名", "total": 20, "counter": "個", "store": "kaigai-found-v3", "diff": 2, "no": 4, "date": "2026-11-20"}, {"slug": "kisei", "title": "【帰省ラッシュを“確実に回避する裏技”、毎年使ってるやついる？】", "noun": "都道府県", "total": 20, "counter": "個", "store": "kisei-found-v2", "diff": 2, "no": 3, "date": "2026-11-17"}, {"slug": "hashibirokou", "title": "【ハシビロコウを“確実に動かす方法”、知ってる人いる？】", "noun": "動物", "total": 20, "counter": "個", "store": "zoo-found-v7", "diff": 2, "no": 2, "date": "2026-11-15"}, {"slug": "kura", "title": "【くら寿司のびっくらぽん、昔“当たりやすくなる裏技”ありませんでした？】", "noun": "寿司ネタ", "total": 20, "counter": "個", "store": "kura-found-v9", "diff": 1, "no": 1, "date": "2026-11-13"}, {"slug": "jumbo", "title": "【年末ジャンボ、今年こそ当てたいやつ集まれ】", "noun": "宝石", "total": 8, "store": "jumbo-found-v2", "no": 0, "date": "2026-12-20", "me": true}];
+  const ALLTH = [{"slug": "yakiniku", "title": "【一人焼肉デビューしたいんだけど、ハードル高い？】", "noun": "焼肉の部位", "total": 10, "counter": "個", "store": "yakiniku-found-v1", "diff": 3, "no": 15, "date": "2026-12-15"}, {"slug": "bird", "title": "【冬のバードウォッチング、初心者でも楽しめる？】", "noun": "鳥", "total": 20, "counter": "羽", "store": "bird-found-v1", "diff": 2, "no": 14, "date": "2026-12-13"}, {"slug": "bounenkai", "title": "【忘年会の幹事になったんだが、店選びで詰んでる】", "noun": "お酒", "total": 10, "counter": "個", "store": "bounenkai-found-v1", "diff": 3, "no": 13, "date": "2026-12-11"}, {"slug": "kaidashi", "title": "【年末の買い出し、アメ横って実際どうなの？】", "noun": "魚", "total": 20, "counter": "匹", "store": "kaidashi-found-v1", "diff": 3, "no": 12, "date": "2026-12-08"}, {"slug": "band", "title": "【30過ぎてバンド組みたいんだが、今からでも遅くない？】", "noun": "楽器", "total": 10, "counter": "個", "store": "band-found-v1", "diff": 2, "no": 11, "date": "2026-12-06"}, {"slug": "undou", "title": "【来月こそ運動不足を解消したいんだが】", "noun": "スポーツ", "total": 20, "counter": "個", "store": "undou-found-v1", "diff": 2, "no": 9, "date": "2026-12-01"}, {"slug": "nabe", "title": "【鍋パの幹事になったけど、肉少なめってアリ？】", "noun": "野菜", "total": 20, "counter": "個", "store": "nabe-found-v1", "diff": 2, "no": 8, "date": "2026-11-29"}, {"slug": "jisui", "title": "【自炊はじめたんだけど、何から作ればいい？】", "noun": "調味料", "total": 20, "counter": "個", "store": "jisui-found-v1", "diff": 1, "no": 7, "date": "2026-11-27"}, {"slug": "bonus", "title": "【冬のボーナス、何に使うか全然決まらん】", "noun": "家電", "total": 20, "counter": "個", "store": "bonus-found-v1", "diff": 2, "no": 6, "date": "2026-11-24"}, {"slug": "yamanote", "title": "【忘年会帰りに寝過ごしたら、着いた町がおかしい】", "noun": "山手線の駅", "total": 20, "counter": "駅", "store": "yamanote-found-v1", "diff": 3, "no": 5, "date": "2026-11-22"}, {"slug": "amatou", "title": "【実家で過ごす3連休、“甘いものめぐり”の計画立てた】", "noun": "花", "total": 5, "counter": "個", "store": "amatou-found-v1", "diff": 1, "no": 4.5, "date": "2026-11-21"}, {"slug": "kaigai", "title": "【年末年始の海外旅行を“半額にする方法”、見つけたかもしれん】", "noun": "国名", "total": 20, "counter": "個", "store": "kaigai-found-v3", "diff": 2, "no": 4, "date": "2026-11-20"}, {"slug": "kisei", "title": "【帰省ラッシュを“確実に回避する裏技”、毎年使ってるやついる？】", "noun": "都道府県", "total": 20, "counter": "個", "store": "kisei-found-v2", "diff": 2, "no": 3, "date": "2026-11-17"}, {"slug": "hashibirokou", "title": "【ハシビロコウを“確実に動かす方法”、知ってる人いる？】", "noun": "動物", "total": 20, "counter": "個", "store": "zoo-found-v7", "diff": 2, "no": 2, "date": "2026-11-15"}, {"slug": "kura", "title": "【くら寿司のびっくらぽん、昔“当たりやすくなる裏技”ありませんでした？】", "noun": "寿司ネタ", "total": 20, "counter": "個", "store": "kura-found-v9", "diff": 1, "no": 1, "date": "2026-11-13"}, {"slug": "jumbo", "title": "【年末ジャンボ、今年こそ当てたいやつ集まれ】", "noun": "宝石・宝飾品", "total": 8, "store": "jumbo-found-v2", "no": 0, "date": "2026-12-20", "me": true}];
   const TITLE_PLAIN = (ALLTH.find(t=>t.me)||{}).title||'';
   function starsOf(t){ if(t.me) return Math.min(found.length,TOTAL); let n=0; try{ const a=JSON.parse(localStorage.getItem(t.store)||'[]'); n=Array.isArray(a)?a.length:0; }catch(e){} return Math.min(n,t.total); }
   function weekKey(ds){ const d=new Date(ds+'T12:00:00+09:00'); const wd=(d.getUTCDay()+6)%7; const m=new Date(d.getTime()-wd*864e5); return m.toISOString().slice(0,10); }
@@ -737,7 +737,7 @@
     T('kk_hint_ask',{via, pct:pct(found.length)});
     const d=document.createElement('div'); d.className='hintask';
     const qid=(QUOTE_URL||'').match(/status\/(\d+)/);
-    const qtext=`かくれんぼスレ【宝石】\nあと${TOTAL-found.length}個がどうしても見つからない…\n#かくれんぼスレ`;
+    const qtext=`かくれんぼスレ【宝石・宝飾品】\nあと${TOTAL-found.length}個がどうしても見つからない…\n#かくれんぼスレ`;
     const qhref='https://x.com/intent/post?'+new URLSearchParams({text:qtext,url:QUOTE_URL||''}).toString();
     d.innerHTML=qid
       ? '<div class="b"><h3>💡 ヒントを解禁する</h3><p>このスレを<b>引用リポスト</b>すると、<br>ヒントが見られるようになります。<br><small>一覧の黒塗りの言葉をタップすると、かくれている場所が光ります</small></p><a class="yes qrt" target="_blank" rel="noopener" href="'+qhref+'">引用リポストしてヒントを見る</a><button type="button" class="no">まだ見ない</button></div>'
