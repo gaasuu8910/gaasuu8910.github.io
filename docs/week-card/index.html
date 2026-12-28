@@ -22,10 +22,10 @@ h1,h2,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .top{background:var(--blue);color:#fff}
 h1{font-size:20px;font-weight:700;margin-bottom:14px}
-.pick{display:grid;grid-template-columns:48px minmax(0,1fr) 48px auto;gap:8px;max-width:480px}
-.pick button,.pick input{height:48px;border:0;border-radius:8px;font-weight:700}
-.pick button{background:var(--deep);color:#fff;padding:0 14px}
-.pick input{background:#fff;color:#10152b;color-scheme:light;padding:0 12px;width:100%;-webkit-appearance:none;appearance:none}
+.pick{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px auto;gap:6px;max-width:480px}
+.pick button,.pick select{height:48px;border:0;border-radius:8px;font-weight:700}
+.pick button{background:var(--deep);color:#fff;padding:0 12px}
+.pick select{font-family:inherit;font-size:18px;background:#fff;color:#10152b;color-scheme:light;padding:0 4px;width:100%;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none}
 .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:24px;align-items:center;margin-top:24px}
 #week{font-size:clamp(44px,13vw,104px);font-weight:900;line-height:1.05;white-space:nowrap}
 #date{font-size:18px;font-weight:700}#name{font-size:20px;font-weight:700;margin-top:12px;line-height:1.4}
@@ -43,7 +43,8 @@ h1{font-size:20px;font-weight:700;margin-bottom:14px}
 <h1>2026年 週番号トランプ</h1>
 <div class="pick">
 <button id="prev" aria-label="前の日">◀</button>
-<input id="day" type="date" min="2026-01-01" max="2026-12-31" aria-label="日付">
+<select id="mon" aria-label="月"></select>
+<select id="day" aria-label="日"></select>
 <button id="next" aria-label="次の日">▶</button>
 <button id="today">今日</button>
 </div>
@@ -82,7 +83,8 @@ const $=i=>document.getElementById(i),MS=864e5,START=Date.UTC(2026,0,1);
 // n = 1月1日からの日数（1月1日が0、12月31日が364）
 const md=n=>{const d=new Date(START+n*MS);return `${d.getUTCMonth()+1}/${d.getUTCDate()}`};
 const wd=n=>'日月火水木金土'[new Date(START+n*MS).getUTCDay()];
-const iso=n=>new Date(START+n*MS).toISOString().slice(0,10);
+const last=m=>new Date(Date.UTC(2026,m,0)).getUTCDate();
+const opts=(c,u)=>Array.from({length:c},(_,i)=>`<option value="${i+1}">${i+1}${u}</option>`).join('');
 const week=n=>Math.floor(n/7)+1;
 const card=w=>{const s=Math.floor((w-1)/13),r=(w-1)%13+1;return{s:'♠♥♦♣'[s]+'\uFE0E',r:{1:'A',11:'J',12:'Q',13:'K'}[r]||r,c:s==1||s==2?'r':'k'}};
 const idx=k=>{const[m,d]=k.split('/');return(Date.UTC(2026,m-1,d)-START)/MS};
@@ -91,7 +93,7 @@ const now=new Date(),t=(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())
 let cur;
 function show(n){
   cur=n;const w=week(n),a=(w-1)*7,z=Math.min(a+6,364),hit=DAYS[md(n)],c=card(w);
-  $('day').value=iso(n);
+  const[m,d]=md(n).split('/');$('mon').value=m;$('day').innerHTML=opts(last(+m),'日');$('day').value=d;
   $('date').textContent=`${md(n)}（${wd(n)}）`;
   $('week').textContent=`第${w}週`;
   $('range').textContent=a==z?`${md(a)}のみ`:`${md(a)}〜${md(z)}`;
@@ -102,7 +104,8 @@ function show(n){
 }
 $('list').innerHTML=list.map(({n,name})=>{const c=card(week(n));return `<button data-n="${n}"><span class="${c.c}">${c.s}${c.r}</span><div><strong>${name}</strong><small>${md(n)}（${wd(n)}）</small></div><small>第${week(n)}週</small></button>`}).join('');
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.n);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
-$('day').onchange=e=>{const n=(Date.parse(e.target.value+'T00:00:00Z')-START)/MS;n>=0&&n<365?show(n):($('day').value=iso(cur),$('name').textContent='2026年の日付を選んでください')};
+$('mon').innerHTML=opts(12,'月');
+$('mon').onchange=$('day').onchange=()=>{const m=+$('mon').value;show(idx(`${m}/${Math.min(+$('day').value,last(m))}`))};
 $('prev').onclick=()=>show(Math.max(0,cur-1));
 $('next').onclick=()=>show(Math.min(364,cur+1));
 $('today').onclick=()=>show(t);$('today').hidden=!isNow;
