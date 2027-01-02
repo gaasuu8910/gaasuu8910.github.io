@@ -167,6 +167,8 @@ def main():
     if sp.get('op_id_key'): hints[sp['op_id_key']] = {'place': 'id'}
     if sp.get('tab_title'): hints[sp['tab_title']['key']] = {'place': 'tab'}
     for k in ph_keys: hints[k] = {'place': 'input'}
+    for k in sp.get('hints', {}):
+        if k in sp['keys']: hints.setdefault(k, {'place': 'tip'})  # 本文に印のない高難度隠しも、書いた文を出す
     for k, h in hints.items():
         h['msg'] = sp.get('hints', {}).get(k) or HMSG[h['place']]
     hint_open = sp.get('hint_open')
