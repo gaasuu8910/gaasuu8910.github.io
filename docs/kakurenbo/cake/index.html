@@ -752,7 +752,7 @@
       ? '<div class="b"><h3>💡 ヒントを解禁する</h3><p>このスレを<b>引用リポスト</b>すると、<br>ヒントが見られるようになります。<br><small>一覧の黒塗りの言葉をタップすると、かくれている場所が光ります</small></p><a class="yes qrt" target="_blank" rel="noopener" href="'+qhref+'">引用リポストしてヒントを見る</a><button type="button" class="no">まだ見ない</button></div>'
       : '<div class="b"><h3>💡 ヒントを見る？</h3><p>一覧の黒塗りの言葉をタップすると、<br>かくれている場所が光ります。</p><button type="button" class="yes">見る</button><button type="button" class="no">まだ見ない</button></div>';
     document.body.appendChild(d);
-    d.querySelector('.yes').onclick=()=>{ const unlock=()=>{ d.remove(); lsS(HKEY,'1'); hintOn=true; T('kk_hint_unlock',{via, by: qid?'quote':'free'}); openHintFlow(); }; if(qid) setTimeout(unlock,1200); else unlock(); };
+    d.querySelector('.yes').onclick=()=>{ const unlock=()=>{ d.remove(); lsS(HKEY,'1'); hintOn=true; T('kk_hint_unlock',{via, by: qid?'quote':'free'}); openHintFlow(); }; if(qid){ lsS(HKEY,'1'); setTimeout(unlock,1200); } else unlock(); };
     d.querySelector('.no').onclick=()=>{ d.remove(); lsS(HASK,'no'); T('kk_hint_later',{via}); tip('ヒントボタンからいつでも解禁できます'); };
   }
   if(hasHints){ hb.hidden=false; hb.onclick=()=> hintOn ? openHintFlow() : askHint('button'); }
